@@ -92,7 +92,7 @@ export function AdminMealsQueuePage() {
           <Link
             to={ADMIN_ROUTES.userDetail(row.userId)}
             className="font-medium text-blue-spruce-700 hover:underline">
-            {row.clientName ?? row.patientId}
+            {row.clientName ?? 'Member'}
           </Link>
         ) : (
           <span className="text-ash-grey-700">{row.clientName ?? 'Member'}</span>

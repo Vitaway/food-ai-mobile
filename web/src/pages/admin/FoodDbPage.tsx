@@ -29,6 +29,7 @@ import {
   useApproveNutritionFood,
   useRejectNutritionFood,
 } from '@/features/admin/hooks/useAdminQueries';
+import { FoodImportPanel } from '@/components/admin/FoodImportPanel';
 import { useToast } from '@/context/ToastContext';
 import { getApiErrorMessage } from '@/lib/apiErrors';
 import { useConfirmDialog } from '@/hooks/useConfirmDialog';
@@ -371,6 +372,8 @@ export function AdminFoodDbPage() {
           ) : null
         }
       />
+
+      <FoodImportPanel />
 
       <Tabs
         tabs={[
