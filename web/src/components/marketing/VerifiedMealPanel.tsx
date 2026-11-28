@@ -1,4 +1,4 @@
-import { APP_STORE_URL } from '@/components/marketing/AppStoreBadges';
+import { PRIMARY_APP_URL } from '@/components/marketing/AppStoreBadges';
 
 export function VerifiedMealPanel() {
   return (
@@ -10,7 +10,7 @@ export function VerifiedMealPanel() {
         Meal logging, AI analysis, coach review, macros, water, and insights — connected in one app.
       </p>
       <a
-        href={APP_STORE_URL}
+        href={PRIMARY_APP_URL}
         target="_blank"
         rel="noopener noreferrer"
         className="mira-btn mira-btn--black mt-8 w-fit">

@@ -1,8 +1,8 @@
 export const impactStats = [
   {
-    value: '100%',
-    label: 'Diary macros coach-reviewed',
-    detail: 'Approved meals only; AI estimates stay hidden until a coach verifies them.',
+    value: '✓',
+    label: 'Coach-reviewed: every diary entry is checked by a nutrition coach',
+    detail: 'AI estimates are tagged Under review until a coach verifies them.',
     accent: 'text-shamrock-600',
   },
   {
@@ -51,39 +51,21 @@ export const differentiators = [
     color: 'bg-mira-green',
   },
   {
-    title: 'Trusted in Rwanda',
-    desc: 'Partnering with public health institutions to bring evidence-based nutrition support at scale.',
+    title: 'Built for Rwanda',
+    desc: 'A Vitaway Health service, bringing evidence-based nutrition support to everyday meals.',
     icon: '🇷🇼',
     color: 'bg-mira-green',
   },
 ] as const;
 
-export const testimonials = [
-  {
-    quote:
-      'I like that MiraFood is linked to my coach. The app shows me an AI estimate, but nothing hits my diary until someone reviews it; that builds real trust.',
-    name: 'Aline U.',
-    role: 'MiraFood member',
-    context: 'Patient',
-    image: '/marketing/testimonials/1.jpg',
-  },
-  {
-    quote:
-      'The review queue is clean and fast. I can see the photo, edit ingredients, and approve or reject in minutes; much quicker than a full dietary recall interview.',
-    name: 'Dr. Eric N.',
-    role: 'Vitaway nutrition coach',
-    context: 'Coach',
-    image: '/marketing/testimonials/2.jpg',
-  },
-  {
-    quote:
-      'Patient file IDs and a shared review workflow make it easy to scale coach support across a clinic without losing quality.',
-    name: 'Claire M.',
-    role: 'Clinic operations lead',
-    context: 'Partner',
-    image: '/marketing/testimonials/3.jpg',
-  },
-] as const;
+/** Add only quotes with the member's written consent. The section hides itself while this list is empty. */
+export const testimonials: ReadonlyArray<{
+  quote: string;
+  name: string;
+  role: string;
+  context: string;
+  image: string;
+}> = [];
 
 export const homeSteps = [
   {
@@ -168,7 +150,7 @@ export const supportFaqsExtra = [
   },
   {
     q: 'Is MiraFood available in Rwanda?',
-    a: 'Yes. MiraFood is built with Vitaway and partners including Rwanda public health institutions. The app works wherever you have internet access.',
+    a: 'Yes. MiraFood is a Vitaway Health service built for Rwandan foods and meals. The app works wherever you have internet access.',
   },
   {
     q: 'How do clinics partner with Vitaway?',

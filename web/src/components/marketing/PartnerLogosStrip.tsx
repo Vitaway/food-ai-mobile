@@ -7,7 +7,7 @@ type PartnerLogosStripProps = {
 };
 
 export function PartnerLogosStrip({
-  title = 'Trusted in Rwanda',
+  title = 'A Vitaway Health service',
   className = '',
 }: PartnerLogosStripProps) {
   return (

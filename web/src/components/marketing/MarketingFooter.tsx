@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { APP_STORE_URL } from '@/components/marketing/AppStoreBadges';
+import { PRIMARY_APP_URL } from '@/components/marketing/AppStoreBadges';
 import { CONTACT_EMAIL, SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_TEL } from '@/constants/contact';
 import { MiraFoodLogo } from '@/components/marketing/MiraFoodLogo';
 
@@ -127,7 +127,7 @@ export function MarketingFooter() {
             © {year} Vitaway. MiraFood is not a medical device.
           </p>
           <a
-            href={APP_STORE_URL}
+            href={PRIMARY_APP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="mira-btn mira-btn--green w-fit">

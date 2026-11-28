@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { APP_STORE_URL, AppStoreBadgesLight } from '@/components/marketing/AppStoreBadges';
+import { PRIMARY_APP_URL, AppStoreBadgesLight } from '@/components/marketing/AppStoreBadges';
 import { StagedAppShot } from '@/components/marketing/CrescentStage';
 import { AudienceQASection } from '@/components/marketing/AudienceQASection';
 import { MarketingPageHero } from '@/components/marketing/MarketingPageHero';
@@ -50,7 +50,7 @@ export function ForPatientsPage() {
               </li>
               <li className="flex gap-2">
                 <span className="text-mira-green">✓</span>
-                Meals hidden from diary totals until coach-approved
+                Meals count toward your totals only after a coach approves them
               </li>
               <li className="flex gap-2">
                 <span className="text-mira-green">✓</span>
@@ -59,7 +59,7 @@ export function ForPatientsPage() {
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href={APP_STORE_URL}
+                href={PRIMARY_APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mira-btn mira-btn--black">

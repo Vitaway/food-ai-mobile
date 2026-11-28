@@ -7,6 +7,7 @@ export function TestimonialsSection() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const active = testimonials[index] ?? testimonials[0];
+  const hasTestimonials = testimonials.length > 0;
 
   function prev() {
     setIndex((i) => (i === 0 ? testimonials.length - 1 : i - 1));
@@ -17,13 +18,15 @@ export function TestimonialsSection() {
   }
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || testimonials.length < 2) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = window.setInterval(() => {
       setIndex((i) => (i === testimonials.length - 1 ? 0 : i + 1));
     }, AUTO_ADVANCE_MS);
     return () => window.clearInterval(id);
   }, [paused, index]);
+
+  if (!hasTestimonials || !active) return null;
 
   return (
     <section className="px-1 py-12 sm:px-2">
