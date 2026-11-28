@@ -87,7 +87,7 @@ export function ConsumerOverviewPage() {
                       {meal.mealName ?? meal.mealType.replace(/_/g, ' ')}
                     </p>
                     <p className="text-sm text-ash-grey-500">
-                      {new Date(meal.submittedAt).toLocaleString()} · {meal.status.replace(/_/g, ' ')}
+                      {new Date(meal.submittedAt).toLocaleString()} · {meal.status === 'approved' ? 'Verified' : meal.status === 'rejected' ? 'Rejected' : 'Under review'}
                     </p>
                   </div>
                   <p className="text-sm font-medium text-ash-grey-700">

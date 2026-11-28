@@ -3,6 +3,13 @@ import { Card, CardBody } from '@/components/ui/Card';
 import { CONSUMER_ROUTES } from '@/features/auth/constants';
 import { useConsumerMeals } from '@/features/consumer/hooks/useConsumerQueries';
 
+/** M2: members see AI estimates tagged Under review; Verified once a coach approves. */
+function memberStatusLabel(status: string) {
+  if (status === 'approved') return 'Verified';
+  if (status === 'rejected') return 'Rejected';
+  return 'Under review';
+}
+
 const statusTone: Record<string, string> = {
   approved: 'bg-shamrock-100 text-shamrock-800',
   in_review: 'bg-cinnamon-wood-100 text-cinnamon-wood-800',
@@ -45,7 +52,7 @@ export function ConsumerMealsPage() {
                   <div className="flex items-center gap-3">
                     <span
                       className={`rounded-full px-3 py-1 text-xs font-medium capitalize ${statusTone[meal.status] ?? statusTone.pending}`}>
-                      {meal.status.replace(/_/g, ' ')}
+                      {memberStatusLabel(meal.status)}
                     </span>
                     <span className="text-sm font-medium text-ash-grey-700">
                       {meal.totalNutrition?.caloriesKcal ?? '—'} kcal

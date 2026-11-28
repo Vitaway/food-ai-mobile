@@ -407,6 +407,8 @@ export type AdminQueueMeal = {
   waitingMinutes: number;
   imageUrl: string | null;
   assignedCoachIds: string[];
+  /** Reviewer the meal was auto-assigned to (M2). */
+  assignedReviewerName?: string | null;
   reviewedAt?: string | null;
   reviewedByCoachId?: string | null;
   reviewAction?: 'approve' | 'reject' | string | null;

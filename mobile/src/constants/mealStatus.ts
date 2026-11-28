@@ -13,18 +13,18 @@ export const PIPELINE_STEP_DELAYS_MS: Record<MealSubmissionStatus, number> = {
 };
 
 export const MEAL_STATUS_LABELS: Record<MealSubmissionStatus, string> = {
-  pending: 'Estimate',
-  analyzing: 'Estimate',
-  in_review: 'Estimate',
-  approved: 'Confirmed',
+  pending: 'Under review',
+  analyzing: 'Under review',
+  in_review: 'Under review',
+  approved: 'Verified',
   rejected: 'Rejected',
 };
 
 export const MEAL_STATUS_MESSAGES: Record<MealSubmissionStatus, string> = {
-  pending: 'Counted as an estimate until Grace checks portions.',
-  analyzing: 'Grace is reviewing this meal…',
-  in_review: 'Grace usually checks within a few hours.',
-  approved: 'Grace confirmed this meal.',
+  pending: 'AI estimate. Not counted in your totals until a coach verifies it.',
+  analyzing: 'AI estimate. Not counted in your totals until a coach verifies it.',
+  in_review: 'AI estimate. Not counted in your totals until a coach verifies it.',
+  approved: 'Verified by your coach. Counted in your totals.',
   rejected: 'We could not verify this meal. Try logging again.',
 };
 
@@ -46,9 +46,9 @@ export function isMealEstimate(status: MealSubmissionStatus) {
   return status === 'pending' || status === 'analyzing' || status === 'in_review';
 }
 
-/** Meal contributes to today's totals (prototype: estimates count too). */
+/** M2: only coach-approved (Verified) meals count toward daily totals, macro rings, streaks and reports. */
 export function countsTowardDailyTotals(status: MealSubmissionStatus) {
-  return status !== 'rejected';
+  return status === 'approved';
 }
 
 export function isMealReadable(status: MealSubmissionStatus) {

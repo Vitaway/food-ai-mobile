@@ -108,8 +108,8 @@ export const rw: TranslationTree = {
     quickBarcode: 'Kode',
     quickDescribe: 'Sobanura',
     quickWater: 'Amazi',
-    confirmed: 'Byemejwe',
-    estimate: 'Igereranyo',
+    confirmed: 'Verified', // TODO-rw
+    estimate: 'Under review (not counted)', // TODO-rw
     leftToday: 'Hasigaye',
     graceWillCheck: 'Grace azagenzura ibipimo vuba',
     weekInFood: 'Icyumweru cyawe mu biryo',

@@ -137,10 +137,11 @@ export function useDashboard(selectedDate = todayKey()) {
     const caloriesConfirmed = dayMeals
       .filter((meal) => isMealConfirmed(meal.status))
       .reduce((sum, meal) => sum + mealKcal(meal), 0);
-    const caloriesEstimate = dayMeals
+    // Under-review meals are shown (tagged) but never added to the totals (M2).
+    const caloriesEstimate = dayMealsAll
       .filter((meal) => isMealEstimate(meal.status))
       .reduce((sum, meal) => sum + mealKcal(meal), 0);
-    const caloriesConsumed = caloriesConfirmed + caloriesEstimate;
+    const caloriesConsumed = caloriesConfirmed;
 
     const useRemoteExtras = remoteDashboard?.date === selectedDate;
 

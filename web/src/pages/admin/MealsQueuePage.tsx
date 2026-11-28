@@ -14,6 +14,7 @@ import {
   useAdminCoaches,
 } from '@/features/admin/hooks/useAdminQueries';
 import { useToast } from '@/context/ToastContext';
+import { formatWaiting } from '@/lib/format';
 import { getApiErrorMessage } from '@/lib/apiErrors';
 import { formatRelativeTime } from '@/lib/utils';
 import type { AdminQueueMeal, AdminQueueStatusFilter } from '@/features/admin/api/adminApi';
@@ -94,21 +95,28 @@ export function AdminMealsQueuePage() {
             {row.clientName ?? row.patientId}
           </Link>
         ) : (
-          <span className="text-ash-grey-700">{row.clientName ?? row.patientId}</span>
+          <span className="text-ash-grey-700">{row.clientName ?? 'Member'}</span>
         ),
     },
     {
       key: 'assigned',
       header: 'Assigned coaches',
       cell: (row) => {
-        if (!row.assignedCoachIds.length) {
-          return <span className="text-ash-grey-400">Unassigned</span>;
+        const names = row.assignedCoachIds
+          .map((id) => coachNameById.get(id))
+          .filter((n): n is string => Boolean(n));
+        if (row.assignedReviewerName && !names.includes(row.assignedReviewerName)) {
+          names.unshift(row.assignedReviewerName);
+        }
+        // Meals are auto-assigned; never show internal IDs.
+        if (!names.length) {
+          return <span className="text-ash-grey-400">Assigning…</span>;
         }
         return (
           <div className="flex flex-wrap gap-1">
-            {row.assignedCoachIds.map((id) => (
-              <StatusPill key={id} tone="muted">
-                {coachNameById.get(id) ?? id.slice(0, 8)}
+            {names.map((name) => (
+              <StatusPill key={name} tone="muted">
+                {name}
               </StatusPill>
             ))}
           </div>
@@ -134,7 +142,7 @@ export function AdminMealsQueuePage() {
                 </p>
                 {row.reviewedByCoachId ? (
                   <p className="text-xs text-ash-grey-500">
-                    {coachNameById.get(row.reviewedByCoachId) ?? row.reviewedByCoachId.slice(0, 8)}
+                    {coachNameById.get(row.reviewedByCoachId) ?? 'Coach'}
                   </p>
                 ) : null}
               </div>
@@ -170,7 +178,7 @@ export function AdminMealsQueuePage() {
             key: 'wait',
             header: 'Waiting',
             cell: (row: AdminQueueMeal) => (
-              <span className="text-ash-grey-700">{row.waitingMinutes}m</span>
+              <span className="text-ash-grey-700">{formatWaiting(row.waitingMinutes)}</span>
             ),
           },
         ] as DataTableColumn<AdminQueueMeal>[])),
