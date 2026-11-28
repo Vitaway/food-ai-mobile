@@ -35,6 +35,7 @@ import { useToast } from '@/context/ToastContext';
 import { getApiErrorMessage } from '@/lib/apiErrors';
 import { useConfirmDialog } from '@/hooks/useConfirmDialog';
 import type { MealSubmission } from '@/types';
+import { formatKigaliDateTime, formatKigaliDate, formatRwf } from '@/lib/format';
 
 const MEALS_PAGE_SIZE = 10;
 
@@ -89,7 +90,7 @@ function PatientSubscriptionTab({ userId }: { userId: string }) {
             <div className="flex justify-between gap-3">
               <dt className="text-ash-grey-500">Access until</dt>
               <dd className="font-medium text-ash-grey-900">
-                {sub?.renewsOn ? new Date(sub.renewsOn).toLocaleDateString() : '—'}
+                {sub?.renewsOn ? formatKigaliDate(sub.renewsOn) : '—'}
               </dd>
             </div>
             {sub?.metadata?.grantedByAdminId ? (
@@ -184,14 +185,14 @@ function PatientSubscriptionTab({ userId }: { userId: string }) {
                   </span>
                   <span>{p.planCode ?? '—'}</span>
                   <span>
-                    {p.amount.toLocaleString()} {p.currency}
+                    {formatRwf(p.amount)}
                   </span>
                   <span className="capitalize">
                     {p.status}
                     {p.provider === 'irembopay' ? ' · Irembo' : ` · ${p.provider}`}
                   </span>
                   <span className="text-ash-grey-500">
-                    {new Date(p.createdAt).toLocaleString()}
+                    {formatKigaliDateTime(p.createdAt)}
                   </span>
                 </div>
               ))}
@@ -212,11 +213,11 @@ function PatientSubscriptionTab({ userId }: { userId: string }) {
                 <span className="font-medium">{row.planCode}</span>
                 <span className="capitalize">{row.status}</span>
                 <span>
-                  Until {row.renewsOn ? new Date(row.renewsOn).toLocaleDateString() : '—'}
+                  Until {row.renewsOn ? formatKigaliDate(row.renewsOn) : '—'}
                 </span>
                 <span className="text-ash-grey-500">
                   {row.grantedByAdmin ? 'Admin grant' : 'Checkout'} ·{' '}
-                  {new Date(row.createdAt).toLocaleDateString()}
+                  {formatKigaliDate(row.createdAt)}
                 </span>
               </div>
             ))}

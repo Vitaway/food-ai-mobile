@@ -140,10 +140,14 @@ export function AdminShell() {
             <Link to="/" className="hover:text-blue-spruce-600">
               MiraFood home
             </Link>
-            {' · '}
-            <Link to={AUTH_ROUTES.login} className="hover:text-blue-spruce-600">
-              Sign in
-            </Link>
+            {!user ? (
+              <>
+                {' · '}
+                <Link to={AUTH_ROUTES.login} className="hover:text-blue-spruce-600">
+                  Sign in
+                </Link>
+              </>
+            ) : null}
           </p>
         </footer>
       }

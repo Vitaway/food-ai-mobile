@@ -20,6 +20,7 @@ import {
 import { useToast } from '@/context/ToastContext';
 import { getApiErrorMessage } from '@/lib/apiErrors';
 import { useConfirmDialog } from '@/hooks/useConfirmDialog';
+import { formatKigaliDate } from '@/lib/format';
 
 function defaultRenewsOnPlusMonths(months: number): string {
   const d = new Date();
@@ -257,7 +258,7 @@ export function AdminUserDetailPage() {
           { label: 'Referrals', value: data.stats.referralCount },
           {
             label: 'Member since',
-            value: new Date(user.createdAt).toLocaleDateString(),
+            value: formatKigaliDate(user.createdAt),
           },
         ]}
       />
@@ -371,7 +372,7 @@ export function AdminUserDetailPage() {
                     <dt className="text-ash-grey-500">Access until</dt>
                     <dd className="font-medium text-ash-grey-900">
                       {data.subscription.renewsOn
-                        ? new Date(data.subscription.renewsOn).toLocaleDateString()
+                        ? formatKigaliDate(data.subscription.renewsOn)
                         : '—'}
                     </dd>
                   </div>

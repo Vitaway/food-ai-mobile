@@ -9,6 +9,7 @@ import { useConfirmDialog } from '@/hooks/useConfirmDialog';
 import { getApiErrorMessage } from '@/lib/apiErrors';
 import { apiRequest } from '@/lib/apiClient';
 import { cn } from '@/lib/utils';
+import { formatKigaliDateTime, formatKigaliDate, formatRwf } from '@/lib/format';
 
 type PaymentSummary = {
   totalRevenue: number;
@@ -280,7 +281,7 @@ export function AdminPaymentsPage() {
 
     const ok = await confirm({
       title: 'Save plan changes?',
-      description: `Update “${name}” to ${amount.toLocaleString()} RWF / ${days} days. This name and price will show on patient checkout, receipts, and emails.`,
+      description: `Update “${name}” to ${formatRwf(amount)} / ${days} days. This name and price will show on patient checkout, receipts, and emails.`,
       confirmLabel: 'Save plan',
       tone: 'primary',
     });
@@ -304,7 +305,7 @@ export function AdminPaymentsPage() {
 
     const ok = await confirm({
       title: 'Create this plan?',
-      description: `Create “${name}” (${code}) at ${amount.toLocaleString()} RWF for ${days} days. Public active plans appear in patient checkout immediately.`,
+      description: `Create “${name}” (${code}) at ${formatRwf(amount)} for ${days} days. Public active plans appear in patient checkout immediately.`,
       confirmLabel: 'Create plan',
       tone: 'primary',
     });
@@ -460,7 +461,7 @@ export function AdminPaymentsPage() {
       {
         key: 'renews',
         header: 'Renews on',
-        cell: (row) => new Date(row.renewsOn).toLocaleDateString(),
+        cell: (row) => formatKigaliDate(row.renewsOn),
       },
       {
         key: 'id',
@@ -492,7 +493,7 @@ export function AdminPaymentsPage() {
         header: 'Amount',
         cell: (row) => (
           <span>
-            {row.amount.toLocaleString()} {row.currency}
+            {formatRwf(row.amount)}
           </span>
         ),
       },
@@ -504,7 +505,7 @@ export function AdminPaymentsPage() {
       {
         key: 'time',
         header: 'Created',
-        cell: (row) => new Date(row.createdAt).toLocaleString(),
+        cell: (row) => formatKigaliDateTime(row.createdAt),
       },
     ],
     [],
@@ -642,19 +643,19 @@ export function AdminPaymentsPage() {
             <Card>
               <CardBody>
                 <p className="text-sm text-ash-grey-500">Total revenue</p>
-                <p className="text-2xl font-bold">{data.totalRevenue.toLocaleString()} RWF</p>
+                <p className="text-2xl font-bold">{formatRwf(data.totalRevenue)}</p>
               </CardBody>
             </Card>
             <Card>
               <CardBody>
                 <p className="text-sm text-ash-grey-500">MTD revenue</p>
-                <p className="text-2xl font-bold">{data.mtdRevenue.toLocaleString()} RWF</p>
+                <p className="text-2xl font-bold">{formatRwf(data.mtdRevenue)}</p>
               </CardBody>
             </Card>
             <Card>
               <CardBody>
                 <p className="text-sm text-ash-grey-500">Today</p>
-                <p className="text-2xl font-bold">{data.todayRevenue.toLocaleString()} RWF</p>
+                <p className="text-2xl font-bold">{formatRwf(data.todayRevenue)}</p>
               </CardBody>
             </Card>
             <Card>
@@ -729,7 +730,7 @@ export function AdminPaymentsPage() {
                     <div
                       className="w-full rounded-t bg-emerald-600/80"
                       style={{ height: `${Math.max(4, (day.revenue / maxDaily) * 100)}%` }}
-                      title={`${day.date}: ${day.revenue.toLocaleString()} RWF`}
+                      title={`${day.date}: ${formatRwf(day.revenue)}`}
                     />
                     <span className="text-[10px] text-ash-grey-400">{day.date.slice(5)}</span>
                   </div>

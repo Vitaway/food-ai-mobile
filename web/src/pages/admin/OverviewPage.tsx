@@ -18,6 +18,7 @@ import {
   selectIsOrganizationAdmin,
   useAuthStore,
 } from '@/features/auth/stores/authStore';
+import { formatKigaliDateTime, formatRwf } from '@/lib/format';
 
 function greetingForNow(date = new Date()) {
   const hour = date.getHours();
@@ -182,10 +183,13 @@ export function AdminOverviewPage() {
 
   const inReview = metrics?.meals.inReview ?? ops?.mealsInReview ?? 0;
   const summaryParts = [
-    inReview > 0
-      ? `${inReview} meal${inReview === 1 ? '' : 's'} in review`
-      : 'review pipeline clear',
-    metrics?.vision.ok ? 'vision online' : 'vision needs attention',
+    isLoading || !metrics
+      ? 'Loading…'
+      : inReview > 0
+        ? `${inReview} meal${inReview === 1 ? '' : 's'} in review`
+        : 'review pipeline clear',
+    // Neutral text until the health checks return, so admins are never alarmed by a loading state.
+    isLoading || !metrics ? 'Loading…' : metrics.vision.ok ? 'vision online' : 'vision needs attention',
   ];
 
   return (
@@ -349,7 +353,7 @@ export function AdminOverviewPage() {
               items={[
                 {
                   label: 'Revenue',
-                  value: metrics.payments?.revenue ?? 0,
+                  value: formatRwf(metrics.payments?.revenue ?? 0),
                   tone: 'success',
                 },
                 {
@@ -445,8 +449,8 @@ export function AdminOverviewPage() {
                     className="rounded-2xl border border-ash-grey-100 bg-ash-grey-50/80 px-4 py-3 text-sm">
                     <p className="font-medium text-ash-grey-900">{entry.action}</p>
                     <p className="mt-0.5 text-xs text-ash-grey-500">
-                      {new Date(entry.createdAt).toLocaleString()}
-                      {entry.targetId ? ` · ${entry.targetId}` : ''}
+                      {formatKigaliDateTime(entry.createdAt)}
+                      {entry.targetId ? ` · ${entry.targetLabel ?? 'Unknown user'}` : ''}
                     </p>
                   </li>
                 ))}

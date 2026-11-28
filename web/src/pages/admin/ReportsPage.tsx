@@ -11,6 +11,7 @@ import {
   selectIsOrganizationAdmin,
   useAuthStore,
 } from '@/features/auth/stores/authStore';
+import { formatKigaliDateTime } from '@/lib/format';
 
 type ReportSnapshot = {
   id: string;
@@ -248,7 +249,7 @@ export function AdminReportsPage() {
                   })}
                 </h2>
                 <p className="mt-1 text-sm text-blue-spruce-100">
-                  Generated {new Date(report.createdAt).toLocaleString()}
+                  Generated {formatKigaliDateTime(report.createdAt)}
                 </p>
               </div>
               <div className="flex flex-col items-end gap-1">

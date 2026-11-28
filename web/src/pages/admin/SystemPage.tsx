@@ -5,6 +5,7 @@ import { KpiStrip } from '@/components/ui/KpiStrip';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { useAdminSystem, useAuditLogs } from '@/features/admin/hooks/useAdminQueries';
 import type { AuditLogEntry } from '@/features/admin/api/adminApi';
+import { formatKigaliDateTime } from '@/lib/format';
 
 export function AdminSystemPage() {
   const { data: system, isLoading } = useAdminSystem();
@@ -22,7 +23,7 @@ export function AdminSystemPage() {
       key: 'when',
       header: 'When',
       cell: (entry) => (
-        <span className="text-ash-grey-600">{new Date(entry.createdAt).toLocaleString()}</span>
+        <span className="text-ash-grey-600">{formatKigaliDateTime(entry.createdAt)}</span>
       ),
     },
     {
@@ -36,7 +37,7 @@ export function AdminSystemPage() {
       cell: (entry) => (
         <span className="text-ash-grey-600">
           {entry.targetType ?? '—'}
-          {entry.targetId ? ` · ${entry.targetId}` : ''}
+          {entry.targetId ? ` · ${entry.targetLabel ?? 'Unknown user'}` : ''}
         </span>
       ),
     },

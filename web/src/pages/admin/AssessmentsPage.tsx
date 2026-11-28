@@ -6,6 +6,7 @@ import { FilterChip, StatusPill } from '@/components/ui/StatusPill';
 import { KpiStrip } from '@/components/ui/KpiStrip';
 import { useAdminClinicalAssessments } from '@/features/admin/hooks/useAdminQueries';
 import type { AdminClinicalAssessmentRow } from '@/features/admin/api/adminApi';
+import { formatKigaliDate } from '@/lib/format';
 
 type Filter = 'all' | 'incomplete' | 'draft' | 'confirmed' | 'high';
 
@@ -71,7 +72,7 @@ export function AdminAssessmentsPage() {
       key: 'updated',
       header: 'Last updated',
       cell: (row) =>
-        row.updatedAt ? new Date(row.updatedAt).toLocaleDateString() : <span className="text-ash-grey-400">Never</span>,
+        row.updatedAt ? formatKigaliDate(row.updatedAt) : <span className="text-ash-grey-400">Never</span>,
     },
   ];
 

@@ -135,6 +135,9 @@ export type AuditLogEntry = {
   action: string;
   targetType: string | null;
   targetId: string | null;
+  /** Display name resolved by the server (user, or "Meal by <name>"); never a raw ID. */
+  targetLabel?: string | null;
+  actorName?: string | null;
   meta: Record<string, unknown> | null;
   createdAt: string;
 };

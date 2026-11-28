@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Card } from '@/components/ui/Card';
 import { cn } from '@/lib/utils';
 
 export type DataTableColumn<T> = {
@@ -27,9 +28,41 @@ export function DataTable<T>({
   emptyDescription,
   className,
 }: DataTableProps<T>) {
+  const empty = (
+    <div className="px-3 py-12 text-center">
+      <p className="font-semibold text-ash-grey-800">{emptyTitle}</p>
+      {emptyDescription ? <p className="mt-1 text-sm text-ash-grey-500">{emptyDescription}</p> : null}
+    </div>
+  );
+
   return (
-    <div className={cn('overflow-x-auto', className)}>
-      <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+    <div className={className}>
+      {/* Under 768 px: stacked cards, no horizontal scroll (M3). */}
+      <div className="space-y-3 md:hidden">
+        {rows.length === 0
+          ? empty
+          : rows.map((row, index) => (
+              <Card
+                key={rowKey(row)}
+                onClick={onRowClick ? () => onRowClick(row) : undefined}
+                className={cn('p-4', onRowClick && 'cursor-pointer')}>
+                <dl className="space-y-2 text-sm">
+                  {columns.map((col) => (
+                    <div key={col.key} className="flex items-start justify-between gap-3">
+                      <dt className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-ash-grey-500">
+                        {col.header}
+                      </dt>
+                      <dd className="min-w-0 break-words text-right text-ash-grey-800">
+                        {col.cell(row, index)}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </Card>
+            ))}
+      </div>
+      <div className="hidden overflow-x-auto md:block">
+      <table className="w-full border-collapse text-left text-sm">
         <thead>
           <tr>
             {columns.map((col) => (
@@ -73,6 +106,7 @@ export function DataTable<T>({
           )}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

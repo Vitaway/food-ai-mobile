@@ -26,6 +26,7 @@ import type { AdminUserRow, CreateAdminUserPayload, SetUserRolePayload } from '@
 import { ADMIN_ROUTES } from '@/features/auth/constants';
 
 import type { AdminCoachRosterRow } from '@/types';
+import { formatKigaliDate } from '@/lib/format';
 
 type UserFilter = 'all' | 'consumer' | 'coach' | 'admin' | 'staff';
 
@@ -479,7 +480,7 @@ export function AdminUsersPage() {
       key: 'joined',
       header: 'Joined',
       cell: (user) => (
-        <span className="text-ash-grey-600">{new Date(user.createdAt).toLocaleDateString()}</span>
+        <span className="text-ash-grey-600">{formatKigaliDate(user.createdAt)}</span>
       ),
     },
     {

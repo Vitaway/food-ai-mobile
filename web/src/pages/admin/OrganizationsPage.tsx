@@ -33,6 +33,7 @@ import type {
   AdminOrganizationDetail,
   CreateAdminUserPayload,
 } from '@/features/admin/api/adminApi';
+import { formatKigaliDate } from '@/lib/format';
 
 const EMPTY_FORM = {
   name: '',
@@ -126,7 +127,7 @@ export function AdminOrganizationsPage() {
         key: 'updated',
         header: 'Updated',
         cell: (row) => (
-          <span className="text-ash-grey-600">{new Date(row.updatedAt).toLocaleDateString()}</span>
+          <span className="text-ash-grey-600">{formatKigaliDate(row.updatedAt)}</span>
         ),
       },
     ],
