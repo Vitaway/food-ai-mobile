@@ -687,3 +687,103 @@ button:disabled .brutal-btn__face {
 .toast-enter {
   animation: toast-slide-in 0.28s cubic-bezier(0.34, 1.28, 0.64, 1);
 }
+
+/* ───────── Playful marketing skin (Zappyo-style structure, MiraFood colours) ───────── */
+.zap {
+  --zap-green: #1a3a2a;
+  --zap-green-2: #234d36;
+  --zap-lime: #cfe88a;
+  --zap-mint: #e2f0b6;
+  --zap-cream: #f7fbe6;
+  --zap-olive: #b5c97a;
+  --zap-orange: #e2622d;
+  --zap-orange-2: #c94f1e;
+  font-family: 'Nunito', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  color: var(--zap-green);
+  background: var(--zap-cream);
+  overflow-x: clip;
+}
+.zap .zap-h {
+  font-family: 'Caveat Brush', 'Nunito', cursive;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.02;
+}
+.zap .zap-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border-radius: 999px; padding: 0.8rem 1.7rem; font-weight: 800; font-size: 1rem;
+  color: #fff; background: var(--zap-orange); box-shadow: 0 6px 0 var(--zap-orange-2), 0 12px 24px rgba(226, 98, 45, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.zap .zap-pill:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--zap-orange-2), 0 16px 28px rgba(226, 98, 45, 0.3); }
+.zap .zap-pill:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--zap-orange-2); }
+.zap .zap-pill--green { background: var(--zap-green); box-shadow: 0 6px 0 #0f2218, 0 12px 24px rgba(26, 58, 42, 0.25); }
+.zap .zap-pill--green:hover { box-shadow: 0 8px 0 #0f2218, 0 16px 28px rgba(26, 58, 42, 0.3); }
+.zap .zap-pill--ghost { background: #fff; color: var(--zap-green); box-shadow: 0 6px 0 var(--zap-olive); }
+.zap .zap-pill--ghost:hover { box-shadow: 0 8px 0 var(--zap-olive); }
+.zap .zap-wrap { margin: 0 auto; width: 100%; max-width: 1120px; padding-left: 1.25rem; padding-right: 1.25rem; }
+.zap .zap-wave { display: block; width: 100%; height: auto; }
+.zap .zap-float { animation: zap-float 7s ease-in-out infinite; }
+.zap .zap-float--slow { animation-duration: 11s; }
+.zap .zap-float--rev { animation-direction: reverse; }
+@keyframes zap-float { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-14px) rotate(var(--r, 0deg)); } }
+.zap .zap-bob { animation: zap-bob 5s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes zap-bob { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.zap .zap-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.zap .zap-reveal.is-in { opacity: 1; transform: none; }
+.zap .zap-tilt-l { transform: rotate(-7deg); }
+.zap .zap-tilt-r { transform: rotate(6deg); }
+.zap .zap-card-pop { transition: transform 0.2s ease; }
+.zap .zap-card-pop:hover { transform: translateY(-6px) rotate(-1deg); }
+@media (prefers-reduced-motion: reduce) {
+  .zap .zap-float, .zap .zap-bob { animation: none; }
+  .zap .zap-reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Inner pages: keep each page's own content centred, restyle the shared building blocks */
+.zap .zap-bleed { width: 100%; }
+.zap .zap-inner > div > section:not(.zap-bleed),
+.zap .zap-inner > div > div { max-width: 1120px; margin-left: auto; margin-right: auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+.zap .zap-inner h1, .zap .zap-inner h2 { font-family: 'Caveat Brush', 'Nunito', cursive; font-weight: 400; letter-spacing: 0.01em; line-height: 1.05; }
+.zap .zap-inner h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); color: #e2622d; }
+.zap .zap-inner h3 { font-weight: 800; }
+.zap .zap-inner p, .zap .zap-inner li { font-weight: 600; }
+.zap .zap-inner .mira-btn { border-radius: 999px; padding: 0.75rem 1.6rem; font-weight: 800; font-size: 1rem; }
+.zap .zap-inner .mira-btn--black, .zap .zap-inner .mira-btn--green { background: #1a3a2a; color: #fff; box-shadow: 0 5px 0 #0f2218; }
+.zap .zap-inner .mira-btn--outline { background: #fff; color: #1a3a2a; box-shadow: 0 5px 0 #b5c97a; }
+.zap .zap-inner [class*="rounded-[1.25rem]"], .zap .zap-inner [class*="rounded-[4px]"] { border-radius: 1.75rem; }
+.zap .zap-inner .legal-prose h2 { font-size: 1.9rem; }
+
+/* Auth pages: rounded fields and pill buttons */
+.zap-auth input:not([type='checkbox']):not([type='radio']), .zap-auth select {
+  width: 100%; border-radius: 999px; border: 2px solid #cfe88a; background: #f7fbe6; padding: 0.8rem 1.1rem;
+  font-weight: 700; color: #1a3a2a; outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.zap-auth input:focus { border-color: #e2622d; box-shadow: 0 0 0 4px rgba(226, 98, 45, 0.15); background: #fff; }
+.zap-auth label { font-weight: 800; color: #1a3a2a; }
+.zap-auth .mira-btn { border-radius: 999px; font-weight: 800; }
+.zap-auth .mira-btn--green, .zap-auth .mira-btn--black { background: #e2622d; color: #fff; box-shadow: 0 5px 0 #c94f1e; }
+.zap-auth .mira-btn--green:hover { background: #e2622d; transform: translateY(-2px); }
+.zap-auth a { font-weight: 800; }
+
+/* Phone backdrops on inner pages: a contained soft circle instead of the wide dome */
+.zap .mira-crescent { width: min(30rem, 92%); height: 82%; bottom: 0; border-radius: 50%; background: radial-gradient(circle, #cfe88a 0%, #e2f0b6 70%); translate: -50% 0; }
+.zap .mira-stage { overflow: hidden; }
+
+/* Inner pages: dark info cards become soft, colourful, rounded cards */
+.zap .zap-inner [class*="bg-mira-green"]:not(button):not(a),
+.zap .zap-inner [class*="bg-mira-black"]:not(button):not(a),
+.zap .zap-inner [class*="bg-black"]:not(button):not(a) {
+  background: #ffffff !important; color: #1a3a2a !important; border-radius: 1.75rem;
+  box-shadow: 0 8px 0 rgba(26, 58, 42, 0.1), 0 18px 34px rgba(26, 58, 42, 0.08);
+}
+.zap .zap-inner [class*="bg-mira-green"] [class*="text-white"],
+.zap .zap-inner [class*="bg-mira-black"] [class*="text-white"],
+.zap .zap-inner [class*="bg-black"] [class*="text-white"] { color: #2f4536 !important; }
+.zap .zap-inner [class*="bg-mira-green"] h3, .zap .zap-inner [class*="bg-mira-black"] h3 { color: #1a3a2a !important; }
+.zap .zap-inner .grid > [class*="bg-mira-green"]:nth-child(4n+1) { background: #e2f0b6 !important; }
+.zap .zap-inner .grid > [class*="bg-mira-green"]:nth-child(4n+2) { background: #ffe9c2 !important; }
+.zap .zap-inner .grid > [class*="bg-mira-green"]:nth-child(4n+3) { background: #d6ecff !important; }
+.zap .zap-inner .grid > [class*="bg-mira-green"]:nth-child(4n+4) { background: #ffd9cc !important; }
+.zap .zap-inner [class*="bg-mira-green"] .mira-btn--black, .zap .zap-inner [class*="bg-mira-green"] a[class*="bg-white"] { background: #e2622d !important; color: #fff !important; box-shadow: 0 5px 0 #c94f1e; }
+.zap .zap-inner input, .zap .zap-inner textarea, .zap .zap-inner select { border-radius: 1rem; }
