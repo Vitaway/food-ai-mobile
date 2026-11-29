@@ -39,7 +39,7 @@ export function MarketingShell() {
       <header className="sticky top-0 z-50 px-3 pt-3 sm:px-6" style={{ background: 'transparent' }}>
         <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-3 rounded-full bg-white/95 py-2 pl-4 pr-2 shadow-[0_6px_0_rgba(26,58,42,0.12),0_14px_30px_rgba(26,58,42,0.14)] backdrop-blur sm:pl-6">
           <Link to="/" className="flex items-center gap-2" aria-label="MiraFood by Vitaway">
-            <img src="/mirafood-wordmark.png" alt="" className="h-9 w-auto object-contain" aria-hidden />
+            <img src="/mirafood-wordmark.png?v=2" alt="" className="h-9 w-auto object-contain" aria-hidden />
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Main">

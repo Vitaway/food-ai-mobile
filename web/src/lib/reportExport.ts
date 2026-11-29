@@ -395,7 +395,7 @@ export async function downloadReportPdf(report: ExportableReport): Promise<void>
   const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
   const margin = 14;
 
-  const [miraLogo] = await Promise.all([loadImageDataUrl('/mirafood-logo.png')]);
+  const [miraLogo] = await Promise.all([loadImageDataUrl('/mirafood-logo.png?v=2')]);
 
   drawHeader(doc, report, miraLogo);
 

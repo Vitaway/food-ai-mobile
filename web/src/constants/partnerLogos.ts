@@ -15,6 +15,6 @@ export const PARTNER_LOGOS: PartnerLogo[] = [
   },
   {
     name: 'MiraFood',
-    src: '/partner-logos/mirafood.png',
+    src: '/partner-logos/mirafood.png?v=2',
   },
 ];
