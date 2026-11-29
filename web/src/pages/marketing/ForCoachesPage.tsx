@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { MIcon } from '@/components/zap/MiraIcons';
 import { Icons } from '@/components/zap/Art';
 import { FeatureCard } from '@/components/zap/Cards';
 import { StagedAppShot } from '@/components/marketing/CrescentStage';
@@ -67,15 +68,15 @@ export function ForCoachesPage() {
             </p>
             <ul className="mt-6 space-y-3 text-sm text-mira-muted">
               <li className="flex gap-2">
-                <span className="text-mira-green">✓</span>
+                <MIcon name="tick" fill="lime" className="mt-0.5 h-5 w-5 shrink-0" />
                 Structured review queue with priority filters
               </li>
               <li className="flex gap-2">
-                <span className="text-mira-green">✓</span>
+                <MIcon name="tick" fill="lime" className="mt-0.5 h-5 w-5 shrink-0" />
                 Edit portions, ingredients, and client-facing notes
               </li>
               <li className="flex gap-2">
-                <span className="text-mira-green">✓</span>
+                <MIcon name="tick" fill="lime" className="mt-0.5 h-5 w-5 shrink-0" />
                 Secure web dashboard with analytics and settings
               </li>
             </ul>

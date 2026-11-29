@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
+import { MIcon } from '@/components/zap/MiraIcons';
 import { MarketingFooter } from '@/components/marketing/MarketingFooter';
 import { AppStoreBadges } from '@/components/marketing/AppStoreBadges';
 
@@ -60,7 +61,7 @@ export function MarketingShell() {
             <Link to="/login" className="hidden rounded-full px-4 py-2 text-[15px] font-extrabold text-[#1a3a2a] hover:bg-[#f1f8d2] sm:inline-flex">Login</Link>
             <Link to="/register" className="zap-pill" style={{ padding: '0.55rem 1.3rem', fontSize: '0.95rem', boxShadow: '0 4px 0 #c94f1e' }}>Get started</Link>
             <button type="button" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)} className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#f1f8d2] text-[#1a3a2a] md:hidden">
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">{menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
+              <MIcon name={menuOpen ? 'close' : 'menu'} className="h-6 w-6" />
             </button>
           </div>
         </div>

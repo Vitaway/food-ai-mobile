@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { MIcon } from '@/components/zap/MiraIcons';
 
 const TONES = {
   lime: { bg: 'linear-gradient(160deg,#eef8c8 0%,#cfe88a 100%)', ink: '#1a3a2a', tile: '#ffffff', accent: '#5ea83a', dot: '#ffffff' },
@@ -33,8 +34,7 @@ export function FeatureCard({ n, title, text, tone = 'lime', big }: { n?: number
       <h3 className={`zap-h relative ${n !== undefined ? 'mt-3' : 'mt-14'} ${big ? 'text-5xl' : 'text-[2rem]'}`} style={{ color: t.ink, lineHeight: 1.05 }}>{title}</h3>
       <p className="relative mt-2 text-[0.95rem] font-bold leading-relaxed opacity-90">{text}</p>
       <span className="relative mt-auto inline-flex pt-5">
-        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-1" style={{ background: t.tile, color: tone === 'forest' ? '#1a3a2a' : tone === 'orange' ? '#e2622d' : t.accent }}>
-          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        <span className="inline-flex transition-transform duration-300 group-hover:translate-x-1"><MIcon name="arrow" fill="white" className="h-7 w-7" />
         </span>
       </span>
     </div>

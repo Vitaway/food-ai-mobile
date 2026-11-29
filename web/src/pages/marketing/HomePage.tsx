@@ -3,6 +3,7 @@ import { AppStoreBadgesLight, PRIMARY_APP_URL } from '@/components/marketing/App
 import { TestimonialsSection } from '@/components/marketing/TestimonialsSection';
 import { Cloud, Icons, Leaf, Sparkle, Wave } from '@/components/zap/Art';
 import { FeatureCard } from '@/components/zap/Cards';
+import { MIcon } from '@/components/zap/MiraIcons';
 import { Apple, Avocado, Carrot, CloudBank, CoachScene, Sunburst, Tomato } from '@/components/zap/Scenes';
 import { useReveal } from '@/components/zap/useReveal';
 import { differentiators, impactStats } from '@/constants/marketingContent';
@@ -189,7 +190,7 @@ export function HomePage() {
           <div className="mt-8 grid gap-5 sm:grid-cols-3">
             {impactStats.map((s, i) => (
               <div key={s.label} className="zap-reveal zap-card-pop rounded-[2rem] p-7 text-left" style={{ background: [GREEN, '#e2622d', '#b5c97a'][i % 3], color: i === 2 ? GREEN : '#fff', transitionDelay: `${i * 90}ms` }}>
-                <p className="zap-h text-6xl">{s.value}</p>
+                {s.value === '✔' ? <MIcon name="verified" fill="mint" className="h-16 w-16" /> : <p className="zap-h text-6xl">{s.value}</p>}
                 <p className="mt-2 text-lg font-extrabold leading-snug">{s.label}</p>
                 <p className="mt-2 text-sm font-semibold leading-relaxed opacity-85">{s.detail}</p>
               </div>

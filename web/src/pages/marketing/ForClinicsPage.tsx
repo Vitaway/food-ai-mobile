@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { MIcon } from '@/components/zap/MiraIcons';
 import { Icons } from '@/components/zap/Art';
 import { FeatureCard } from '@/components/zap/Cards';
 import { StagedAppShot } from '@/components/marketing/CrescentStage';
@@ -67,15 +68,15 @@ export function ForClinicsPage() {
             </p>
             <ul className="mt-6 space-y-3 text-sm text-mira-muted">
               <li className="flex gap-2">
-                <span className="text-mira-green">✓</span>
+                <MIcon name="tick" fill="lime" className="mt-0.5 h-5 w-5 shrink-0" />
                 Shared coach review queue across your team
               </li>
               <li className="flex gap-2">
-                <span className="text-mira-green">✓</span>
+                <MIcon name="tick" fill="lime" className="mt-0.5 h-5 w-5 shrink-0" />
                 Vitaway patient file IDs for continuity of care
               </li>
               <li className="flex gap-2">
-                <span className="text-mira-green">✓</span>
+                <MIcon name="tick" fill="lime" className="mt-0.5 h-5 w-5 shrink-0" />
                 Pilot-friendly onboarding with Vitaway support
               </li>
             </ul>

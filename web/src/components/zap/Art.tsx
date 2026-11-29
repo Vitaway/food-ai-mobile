@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { MIcon } from '@/components/zap/MiraIcons';
 
 /** Soft rolling-wave divider. `fill` is the colour of the section BELOW it; the page above shows through. */
 export function Wave({ fill, flip = false, variant = 'a', className = '' }: { fill: string; flip?: boolean; variant?: 'a' | 'b' | 'c'; className?: string }) {
@@ -95,15 +96,14 @@ export function IconBadge({ children }: { children: ReactNode }) {
   return <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#1a3a2a]">{children}</span>;
 }
 
-const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 export const Icons = {
-  camera: (<svg viewBox="0 0 48 48" className="h-12 w-12" {...stroke}><path d="M8 16h8l3-5h10l3 5h8v22H8z" /><circle cx="24" cy="26" r="7" /><path d="M36 21h1" /></svg>),
-  spark: (<svg viewBox="0 0 48 48" className="h-12 w-12" {...stroke}><path d="M24 6l4.5 12L40 22.5 28.5 27 24 40l-4.5-13L8 22.5 19.5 18z" /><path d="M38 6v6M35 9h6" /></svg>),
-  check: (<svg viewBox="0 0 48 48" className="h-12 w-12" {...stroke}><circle cx="24" cy="24" r="16" /><path d="M16 25l6 6 11-13" /></svg>),
-  drop: (<svg viewBox="0 0 48 48" className="h-12 w-12" {...stroke}><path d="M24 7C16 18 12 24 12 30a12 12 0 0024 0c0-6-4-12-12-23z" /><path d="M18 31c0 4 3 6 6 6" /></svg>),
-  chart: (<svg viewBox="0 0 48 48" className="h-12 w-12" {...stroke}><path d="M8 40V8M8 40h32" /><path d="M14 32l8-9 6 5 10-14" /><circle cx="38" cy="14" r="2" /></svg>),
-  chat: (<svg viewBox="0 0 48 48" className="h-12 w-12" {...stroke}><path d="M8 12h32v20H22l-9 8v-8H8z" /><path d="M16 20h16M16 26h10" /></svg>),
-  lock: (<svg viewBox="0 0 48 48" className="h-12 w-12" {...stroke}><rect x="10" y="21" width="28" height="19" rx="4" /><path d="M16 21v-5a8 8 0 0116 0v5" /><circle cx="24" cy="31" r="2.5" /></svg>),
-  gallery: (<svg viewBox="0 0 48 48" className="h-12 w-12" {...stroke}><rect x="7" y="9" width="34" height="30" rx="4" /><circle cx="18" cy="20" r="4" /><path d="M7 34l10-9 8 7 6-5 10 8" /></svg>),
-  text: (<svg viewBox="0 0 48 48" className="h-12 w-12" {...stroke}><rect x="8" y="8" width="32" height="32" rx="5" /><path d="M16 18h16M16 25h16M16 32h9" /></svg>),
+  camera: <MIcon name="camera" fill="white" className="h-12 w-12" />,
+  spark: <MIcon name="spark" fill="white" className="h-12 w-12" />,
+  check: <MIcon name="verified" fill="white" className="h-12 w-12" />,
+  drop: <MIcon name="water" fill="white" className="h-12 w-12" />,
+  chart: <MIcon name="chart" fill="white" className="h-12 w-12" />,
+  chat: <MIcon name="chat" fill="white" className="h-12 w-12" />,
+  lock: <MIcon name="lock" fill="white" className="h-12 w-12" />,
+  gallery: <MIcon name="gallery" fill="white" className="h-12 w-12" />,
+  text: <MIcon name="describe" fill="white" className="h-12 w-12" />,
 };

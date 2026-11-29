@@ -1,6 +1,6 @@
 export const impactStats = [
   {
-    value: '✓',
+    value: '✔',
     label: 'Coach-reviewed: every diary entry is checked by a nutrition coach',
     detail: 'AI estimates are tagged Under review until a coach verifies them.',
     accent: 'text-shamrock-600',
