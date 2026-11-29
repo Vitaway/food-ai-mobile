@@ -704,7 +704,7 @@ button:disabled .brutal-btn__face {
   overflow-x: clip;
 }
 .zap .zap-h {
-  font-family: 'Caveat Brush', 'Nunito', cursive;
+  font-family: 'Caveat Brush', 'Marker Felt', 'Chalkboard SE', 'Comic Sans MS', 'Nunito', cursive;
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 1.02;
@@ -744,7 +744,7 @@ button:disabled .brutal-btn__face {
 .zap .zap-bleed { width: 100%; }
 .zap .zap-inner > div > section:not(.zap-bleed),
 .zap .zap-inner > div > div { max-width: 1120px; margin-left: auto; margin-right: auto; padding-left: 1.25rem; padding-right: 1.25rem; }
-.zap .zap-inner h1, .zap .zap-inner h2 { font-family: 'Caveat Brush', 'Nunito', cursive; font-weight: 400; letter-spacing: 0.01em; line-height: 1.05; }
+.zap .zap-inner h1, .zap .zap-inner h2 { font-family: 'Caveat Brush', 'Marker Felt', 'Chalkboard SE', 'Comic Sans MS', 'Nunito', cursive; font-weight: 400; letter-spacing: 0.01em; line-height: 1.05; }
 .zap .zap-inner h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); color: #e2622d; }
 .zap .zap-inner h3 { font-weight: 800; }
 .zap .zap-inner p, .zap .zap-inner li { font-weight: 600; }
@@ -787,3 +787,19 @@ button:disabled .brutal-btn__face {
 .zap .zap-inner .grid > [class*="bg-mira-green"]:nth-child(4n+4) { background: #ffd9cc !important; }
 .zap .zap-inner [class*="bg-mira-green"] .mira-btn--black, .zap .zap-inner [class*="bg-mira-green"] a[class*="bg-white"] { background: #e2622d !important; color: #fff !important; box-shadow: 0 5px 0 #c94f1e; }
 .zap .zap-inner input, .zap .zap-inner textarea, .zap .zap-inner select { border-radius: 1rem; }
+
+/* Forms on the (now light) cards: visible, rounded fields */
+.zap .mira-form-on-dark label,
+.zap .mira-form-on-dark label span { color: #1a3a2a !important; font-weight: 800; }
+.zap .mira-form-on-dark .mira-input-line,
+.zap .mira-form-on-dark input,
+.zap .mira-form-on-dark select,
+.zap .mira-form-on-dark textarea {
+  color: #1a3a2a !important; background: #ffffff !important; border: 2px solid #b5c97a !important; border-radius: 1rem !important;
+  padding: 0.75rem 1rem !important; font-weight: 700;
+}
+.zap .mira-form-on-dark .mira-input-line::placeholder, .zap .mira-form-on-dark input::placeholder, .zap .mira-form-on-dark textarea::placeholder { color: #6b7f63 !important; opacity: 1; }
+.zap .mira-form-on-dark .mira-input-line:focus, .zap .mira-form-on-dark input:focus, .zap .mira-form-on-dark textarea:focus, .zap .mira-form-on-dark select:focus { border-color: #e2622d !important; box-shadow: 0 0 0 4px rgba(226, 98, 45, 0.15); }
+.zap .mira-form-on-dark .mira-input-line--error { border-color: #c23b2e !important; }
+.zap .zap-inner .mira-form-on-dark { background: #ffffff !important; box-shadow: 0 10px 0 rgba(26, 58, 42, 0.1), 0 24px 50px rgba(26, 58, 42, 0.12); }
+.zap .zap-inner .mira-form-on-dark h2 { color: #e2622d; }

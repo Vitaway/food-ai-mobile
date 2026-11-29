@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { ContactFormCard } from '@/components/marketing/ContactFormCard';
 import { MarketingPageHero } from '@/components/marketing/MarketingPageHero';
+import { Icons } from '@/components/zap/Art';
+import { CoachScene } from '@/components/zap/Scenes';
 import { supportFaqsExtra } from '@/constants/marketingContent';
 
 const faqs = [
@@ -40,79 +42,55 @@ export function SupportPage() {
         description="Help with the app, coach accounts, and your data."
       />
 
-      <section className="px-1 py-12 sm:px-2">
-        <div className="grid gap-6 lg:grid-cols-2">
-          <ContactFormCard defaultTopic="Technical support" />
+      <section className="py-10">
+        <div className="grid gap-5 sm:grid-cols-3">
+          {[
+            { icon: Icons.chat, bg: '#e2f0b6', title: 'Email us', text: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+            { icon: Icons.spark, bg: '#ffe9c2', title: 'Call or WhatsApp', text: SUPPORT_PHONE_DISPLAY, href: `tel:${SUPPORT_PHONE_TEL}` },
+            { icon: Icons.check, bg: '#d6ecff', title: 'Coach dashboard', text: 'Open coach login', to: '/login' },
+          ].map((c) => {
+            const inner = (
+              <>
+                <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl text-[#1a3a2a] [&>svg]:h-9 [&>svg]:w-9" style={{ background: c.bg }}>{c.icon}</span>
+                <h3 className="zap-h mt-4 text-3xl" style={{ color: '#e2622d' }}>{c.title}</h3>
+                <p className="mt-1 break-all text-base font-extrabold text-[#1a3a2a]">{c.text}</p>
+              </>
+            );
+            const cls = 'zap-card-pop block rounded-[1.75rem] bg-white p-6 text-center shadow-[0_8px_0_rgba(26,58,42,0.1)] flex flex-col items-center';
+            return c.to ? <Link key={c.title} to={c.to} className={cls}>{inner}</Link> : <a key={c.title} href={c.href} className={cls}>{inner}</a>;
+          })}
+        </div>
+      </section>
 
-          <div className="rounded-[1.5rem] bg-mira-black p-8 text-white">
-            <h2 className="text-xl font-semibold">Other ways to reach us</h2>
-            <dl className="mt-6 space-y-4 text-sm">
-              <div>
-                <dt className="font-medium text-white/55">Email</dt>
-                <dd>
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-white hover:underline">
-                    {CONTACT_EMAIL}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="font-medium text-white/55">Phone</dt>
-                <dd>
-                  <a href={`tel:${SUPPORT_PHONE_TEL}`} className="text-white hover:underline">
-                    {SUPPORT_PHONE_DISPLAY}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="font-medium text-white/55">Coach dashboard</dt>
-                <dd>
-                  <Link to="/login" className="text-white hover:underline">
-                    Open coach login
-                  </Link>
-                </dd>
-              </div>
-            </dl>
-            <p className="mt-6 text-sm text-white/55">We aim to respond within 2 business days.</p>
+      <section className="pb-10">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr]">
+          <ContactFormCard defaultTopic="Technical support" />
+          <div className="hidden text-center lg:block">
+            <CoachScene className="mx-auto w-full max-w-sm" />
+            <p className="zap-h mt-2 text-4xl" style={{ color: '#1a3a2a' }}>We reply within 2 business days</p>
+            <p className="mt-1 text-sm font-bold opacity-80">Real people from the Vitaway care team read every message.</p>
           </div>
         </div>
       </section>
 
-      <section className="px-1 py-12 sm:px-2">
-        <div className="rounded-[1.5rem] bg-mira-green p-6 text-white sm:p-10">
-          <h2 className="text-center text-3xl font-semibold tracking-tight sm:text-4xl">
-            Frequently asked questions
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-center text-sm text-white/70">
-            Quick answers about downloading MiraFood, coach review, privacy, and your account.
-          </p>
-
-          <div className="mt-10 divide-y divide-white/15">
-            {faqs.map((item, i) => {
-              const open = openIndex === i;
-              return (
-                <div key={item.q} className="py-4 first:pt-0 last:pb-0">
-                  <button
-                    type="button"
-                    onClick={() => setOpenIndex(open ? null : i)}
-                    className="flex w-full items-start justify-between gap-4 text-left"
-                    aria-expanded={open}>
-                    <span className="text-base sm:text-lg">{item.q}</span>
-                    <span
-                      className={cn(
-                        'mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-black text-white transition-transform',
-                        open && 'rotate-45',
-                      )}
-                      aria-hidden>
-                      +
-                    </span>
-                  </button>
-                  {open ? (
-                    <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/70">{item.a}</p>
-                  ) : null}
-                </div>
-              );
-            })}
-          </div>
+      <section className="pb-14">
+        <h2 className="text-center">Frequently asked questions</h2>
+        <p className="mx-auto mt-3 max-w-xl text-center text-base font-bold opacity-80">
+          Quick answers about downloading MiraFood, coach review, privacy, and your account.
+        </p>
+        <div className="mx-auto mt-8 max-w-3xl space-y-3">
+          {faqs.map((item, i) => {
+            const open = openIndex === i;
+            return (
+              <div key={item.q} className="rounded-[1.5rem] bg-white shadow-[0_6px_0_rgba(26,58,42,0.1)]" style={{ borderLeft: `8px solid ${['#cfe88a', '#ffb98a', '#9fd3f5', '#ffc4b3'][i % 4]}` }}>
+                <button type="button" onClick={() => setOpenIndex(open ? null : i)} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left" aria-expanded={open}>
+                  <span className="text-base font-extrabold sm:text-lg" style={{ color: '#1a3a2a' }}>{item.q}</span>
+                  <span className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e2622d] text-xl font-extrabold text-white transition-transform', open && 'rotate-45')} aria-hidden>+</span>
+                </button>
+                {open ? <p className="px-5 pb-5 text-sm font-semibold leading-relaxed text-[#2f4536]">{item.a}</p> : null}
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>

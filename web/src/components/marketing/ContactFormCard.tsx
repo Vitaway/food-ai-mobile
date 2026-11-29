@@ -42,7 +42,7 @@ export function ContactFormCard({
   }
 
   return (
-    <div className="mira-form-on-dark rounded-[1.5rem] bg-mira-green p-6 text-white sm:p-8">
+    <div className="mira-form-on-dark relative rounded-[2rem] bg-mira-green p-6 text-white sm:p-9">
       <h2 className="text-xl font-semibold">{title}</h2>
       <p className="mt-2 text-sm leading-relaxed text-white/75">{description}</p>
       <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
