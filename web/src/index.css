@@ -803,3 +803,5 @@ button:disabled .brutal-btn__face {
 .zap .mira-form-on-dark .mira-input-line--error { border-color: #c23b2e !important; }
 .zap .zap-inner .mira-form-on-dark { background: #ffffff !important; box-shadow: 0 10px 0 rgba(26, 58, 42, 0.1), 0 24px 50px rgba(26, 58, 42, 0.12); }
 .zap .zap-inner .mira-form-on-dark h2 { color: #e2622d; }
+/* Patients "Ready to start" panel keeps its own colours (not the generic pastel override) */
+.zap .zap-inner [style*="ffe9a8"] { background: linear-gradient(180deg, #ffe9a8 0%, #ffd27a 100%) !important; }
