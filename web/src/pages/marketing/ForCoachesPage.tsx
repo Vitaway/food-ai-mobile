@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { Icons } from '@/components/zap/Art';
+import { FeatureCard } from '@/components/zap/Cards';
 import { StagedAppShot } from '@/components/marketing/CrescentStage';
 import { AudienceQASection } from '@/components/marketing/AudienceQASection';
 import { ContactFormCard } from '@/components/marketing/ContactFormCard';
@@ -97,37 +99,22 @@ export function ForCoachesPage() {
         <p className="mx-auto mt-3 max-w-2xl text-center text-mira-muted">
           From queue to verified diary data; a clear path for every review.
         </p>
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {coachSteps.map((step, index) => (
-            <div key={step.title} className="rounded-[1.25rem] bg-mira-green p-6 text-white">
-              <span className="text-2xl font-semibold">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <h3 className="mt-3 font-semibold">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/70">{step.desc}</p>
-            </div>
+            <FeatureCard key={step.title} n={index + 1} icon={[Icons.chat, Icons.camera, Icons.check, Icons.chart][index]} tone={(['lime', 'peach', 'sky', 'rose'] as const)[index]} title={step.title} text={step.desc} />
           ))}
         </div>
       </section>
 
-      <section className="px-1 py-12 sm:px-2">
-        <div className="overflow-hidden rounded-[1.5rem] bg-mira-green p-8 text-white sm:p-10 lg:p-12">
-          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
-            Built for how coaches actually work
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75">
-            Verify AI output, edit portions, and keep your queue moving without losing clinical
-            judgment.
-          </p>
-          <div className="mt-10 grid gap-3 sm:grid-cols-3">
-            {coachOutcomes.map((item) => (
-              <div key={item.label} className="rounded-[1.25rem] bg-black/25 p-6">
-                <p className="text-2xl font-semibold tracking-tight sm:text-3xl">{item.value}</p>
-                <p className="mt-2 font-medium">{item.label}</p>
-                <p className="mt-2 text-sm leading-relaxed text-white/65">{item.detail}</p>
-              </div>
-            ))}
-          </div>
+      <section className="py-12">
+        <h2 className="text-center">Built for how coaches actually work</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-lg font-bold opacity-85">
+          Verify AI output, edit portions, and keep your queue moving without losing clinical judgment.
+        </p>
+        <div className="mt-12 grid gap-6 sm:grid-cols-3">
+          {coachOutcomes.map((item, i) => (
+            <FeatureCard key={item.label} icon={[Icons.check, Icons.chart, Icons.spark][i]} tone={(['forest', 'orange', 'lime'] as const)[i]} title={item.value} text={`${item.label}. ${item.detail}`} big />
+          ))}
         </div>
       </section>
 

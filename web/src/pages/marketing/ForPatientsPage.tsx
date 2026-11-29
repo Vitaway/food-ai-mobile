@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { Icons } from '@/components/zap/Art';
+import { FeatureCard } from '@/components/zap/Cards';
 import { Apple, Avocado, Carrot, CoachScene, Sunburst, Tomato } from '@/components/zap/Scenes';
 import { PRIMARY_APP_URL, AppStoreBadgesLight } from '@/components/marketing/AppStoreBadges';
 import { AudienceQASection } from '@/components/marketing/AudienceQASection';
@@ -85,18 +87,9 @@ export function ForPatientsPage() {
       <section className="py-12">
         <h2 className="text-center">How it works for you</h2>
         <p className="mx-auto mt-3 max-w-xl text-center text-lg font-bold opacity-85">Four easy steps from first photo to trusted nutrition.</p>
-        <div className="relative mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <svg className="pointer-events-none absolute left-[6%] top-8 hidden h-6 w-[88%] lg:block" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden>
-            <path d="M0,12 C125,-6 125,30 250,12 S375,-6 500,12 S625,30 750,12 S875,-6 1000,12" fill="none" stroke="#b5c97a" strokeWidth="4" strokeDasharray="2 12" strokeLinecap="round" />
-          </svg>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {patientSteps.map((step, index) => (
-            <div key={step.title} className="zap-card-pop relative rounded-[2rem] bg-white p-6 pt-12 text-center shadow-[0_8px_0_rgba(26,58,42,0.1)]">
-              <span className="zap-h absolute -top-7 left-1/2 inline-flex h-16 w-16 -translate-x-1/2 items-center justify-center rounded-full text-4xl text-white" style={{ background: ['#e2622d', '#1a3a2a', '#5ea83a', '#f0a22e'][index % 4], boxShadow: '0 5px 0 rgba(26,58,42,0.2)' }}>
-                {index + 1}
-              </span>
-              <h3 className="zap-h text-3xl" style={{ color: '#1a3a2a' }}>{step.title}</h3>
-              <p className="mt-2 text-sm font-semibold leading-relaxed opacity-85">{step.desc}</p>
-            </div>
+            <FeatureCard key={step.title} n={index + 1} icon={[Icons.gallery, Icons.camera, Icons.check, Icons.chart][index]} tone={(['lime', 'peach', 'sky', 'rose'] as const)[index]} title={step.title} text={step.desc} />
           ))}
         </div>
       </section>

@@ -805,3 +805,6 @@ button:disabled .brutal-btn__face {
 .zap .zap-inner .mira-form-on-dark h2 { color: #e2622d; }
 /* Patients "Ready to start" panel keeps its own colours (not the generic pastel override) */
 .zap .zap-inner [style*="ffe9a8"] { background: linear-gradient(180deg, #ffe9a8 0%, #ffd27a 100%) !important; }
+/* FeatureCard sets its own colours; keep the generic pastel override off it */
+.zap .zap-inner .zap-card-pop[style*="gradient"] { box-shadow: 0 10px 0 rgba(26,58,42,0.14), 0 22px 36px rgba(26,58,42,0.1); }
+.zap .zap-inner .zap-card-pop h3 { font-weight: 400 !important; }

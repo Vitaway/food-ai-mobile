@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { AppStoreBadgesLight, PRIMARY_APP_URL } from '@/components/marketing/AppStoreBadges';
 import { TestimonialsSection } from '@/components/marketing/TestimonialsSection';
 import { Cloud, Icons, Leaf, Sparkle, Wave } from '@/components/zap/Art';
+import { FeatureCard } from '@/components/zap/Cards';
 import { Apple, Avocado, Carrot, CloudBank, CoachScene, Sunburst, Tomato } from '@/components/zap/Scenes';
 import { useReveal } from '@/components/zap/useReveal';
 import { differentiators, impactStats } from '@/constants/marketingContent';
@@ -124,12 +125,10 @@ export function HomePage() {
         <div className="zap-wrap pb-6 pt-2 text-center">
           <h2 className="zap-reveal zap-h text-5xl sm:text-6xl" style={{ color: GREEN }}>Choose how you log</h2>
           <p className="zap-reveal mx-auto mt-3 max-w-lg text-lg font-semibold" style={{ color: '#2f4536' }}>Three easy ways, all under a minute.</p>
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+          <div className="mt-12 grid gap-6 text-left sm:grid-cols-3">
             {ways.map((w, i) => (
-              <div key={w.title} className="zap-reveal zap-card-pop rounded-[2rem] bg-white p-7 text-left shadow-[0_10px_0_#b5c97a]" style={{ transitionDelay: `${i * 90}ms` }}>
-                <span className="inline-flex h-20 w-20 items-center justify-center rounded-3xl text-[#1a3a2a]" style={{ background: MINT }}>{w.icon}</span>
-                <h3 className="zap-h mt-5 text-4xl" style={{ color: '#e2622d' }}>{w.title}</h3>
-                <p className="mt-2 text-base font-semibold leading-relaxed opacity-85">{w.text}</p>
+              <div key={w.title} className="zap-reveal" style={{ transitionDelay: `${i * 90}ms` }}>
+                <FeatureCard n={i + 1} icon={w.icon} tone={(['peach', 'sky', 'rose'] as const)[i]} title={w.title} text={w.text} />
               </div>
             ))}
           </div>
@@ -201,6 +200,28 @@ export function HomePage() {
 
       <TestimonialsSection />
 
+      {/* DOWNLOAD CTA */}
+      <section className="px-5 pb-14 pt-2 sm:px-8" style={{ background: CREAM }}>
+        <div className="zap-reveal relative mx-auto max-w-[1120px] overflow-hidden rounded-[2.5rem] px-6 py-12 text-center sm:px-12" style={{ background: 'linear-gradient(180deg, #ffe9a8 0%, #ffd27a 100%)', boxShadow: '0 12px 0 rgba(26,58,42,0.12)' }}>
+          <Sunburst className="absolute inset-0 h-full w-full" cx={720} cy={700} color="#ffffff" opacity={0.3} />
+          <div className="relative z-10 mx-auto grid max-w-3xl items-center gap-6 md:grid-cols-[1fr_auto] md:text-left">
+            <div>
+              <h2 className="zap-h text-5xl sm:text-6xl" style={{ color: '#e2622d' }}>Ready to start?</h2>
+              <p className="mt-3 text-lg font-bold" style={{ color: GREEN }}>
+                Available on iPhone and Android. Search &quot;MiraFood Vitaway&quot; in your app store.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-4 md:justify-start">
+                <a href={PRIMARY_APP_URL} target="_blank" rel="noopener noreferrer" className="zap-pill">Get the app</a>
+                <AppStoreBadgesLight />
+              </div>
+              <p className="mt-5 text-sm font-bold" style={{ color: GREEN }}>
+                Questions? <Link to="/support" className="underline underline-offset-2">Visit support</Link>
+              </p>
+            </div>
+            <CoachScene className="mx-auto hidden w-56 md:block" />
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

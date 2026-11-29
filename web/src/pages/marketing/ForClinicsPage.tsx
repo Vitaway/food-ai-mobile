@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { Icons } from '@/components/zap/Art';
+import { FeatureCard } from '@/components/zap/Cards';
 import { StagedAppShot } from '@/components/marketing/CrescentStage';
 import { AudienceQASection } from '@/components/marketing/AudienceQASection';
 import { ContactFormCard } from '@/components/marketing/ContactFormCard';
@@ -97,15 +99,9 @@ export function ForClinicsPage() {
         <p className="mx-auto mt-3 max-w-2xl text-center text-mira-muted">
           From pilot to trusted diary data; a clear path for care teams.
         </p>
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {clinicSteps.map((step, index) => (
-            <div key={step.title} className="rounded-[1.25rem] bg-mira-green p-6 text-white">
-              <span className="text-2xl font-semibold">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <h3 className="mt-3 font-semibold">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/70">{step.desc}</p>
-            </div>
+            <FeatureCard key={step.title} n={index + 1} icon={[Icons.chat, Icons.camera, Icons.check, Icons.chart][index]} tone={(['lime', 'peach', 'sky', 'rose'] as const)[index]} title={step.title} text={step.desc} />
           ))}
         </div>
       </section>
@@ -115,13 +111,9 @@ export function ForClinicsPage() {
         <p className="mx-auto mt-3 max-w-2xl text-center text-lg font-bold opacity-85">
           A shared review workflow so dietary history is continuous, not rebuilt from memory at every visit.
         </p>
-        <div className="mt-10 grid gap-5 sm:grid-cols-3">
+        <div className="mt-12 grid gap-6 sm:grid-cols-3">
           {clinicOutcomes.map((item, i) => (
-            <div key={item.label} className="zap-card-pop rounded-[2rem] p-7 text-left" style={{ background: ['#1a3a2a', '#e2622d', '#b5c97a'][i], color: i === 2 ? '#1a3a2a' : '#fff', boxShadow: '0 8px 0 rgba(26,58,42,0.12)' }}>
-              <p className="zap-h text-5xl">{item.value}</p>
-              <p className="mt-2 text-lg font-extrabold">{item.label}</p>
-              <p className="mt-2 text-sm font-semibold leading-relaxed opacity-90">{item.detail}</p>
-            </div>
+            <FeatureCard key={item.label} icon={[Icons.check, Icons.lock, Icons.spark][i]} tone={(['forest', 'orange', 'lime'] as const)[i]} title={item.value} text={`${item.label}. ${item.detail}`} big />
           ))}
         </div>
       </section>
