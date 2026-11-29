@@ -3,7 +3,6 @@ import { StagedAppShot } from '@/components/marketing/CrescentStage';
 import { AudienceQASection } from '@/components/marketing/AudienceQASection';
 import { ContactFormCard } from '@/components/marketing/ContactFormCard';
 import { MarketingPageHero } from '@/components/marketing/MarketingPageHero';
-import { PartnerLogosStrip } from '@/components/marketing/PartnerLogosStrip';
 import { CONTACT_EMAIL } from '@/constants/contact';
 import { coachFaqs } from '@/constants/marketingContent';
 import { MARKETING_COACHES_DESK_IMAGE } from '@/constants/marketingImages';
@@ -53,8 +52,6 @@ export function ForCoachesPage() {
         title="For coaches"
         description="Review client meals like a structured nutrition consult; verify AI output, edit portions, and keep your queue moving from a clean web dashboard."
       />
-
-      <PartnerLogosStrip />
 
       <section className="px-1 py-12 sm:px-2">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">

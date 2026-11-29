@@ -3,7 +3,6 @@ import { StagedAppShot } from '@/components/marketing/CrescentStage';
 import { AudienceQASection } from '@/components/marketing/AudienceQASection';
 import { ContactFormCard } from '@/components/marketing/ContactFormCard';
 import { MarketingPageHero } from '@/components/marketing/MarketingPageHero';
-import { PartnerLogosStrip } from '@/components/marketing/PartnerLogosStrip';
 import { CONTACT_EMAIL } from '@/constants/contact';
 import { clinicFaqs } from '@/constants/marketingContent';
 import { MARKETING_CLINICS_TEAM_IMAGE } from '@/constants/marketingImages';
@@ -53,8 +52,6 @@ export function ForClinicsPage() {
         title="For clinics & teams"
         description="Deploy coach-verified nutrition at scale; human accountability, AI speed, and workflows built for real clinical settings."
       />
-
-      <PartnerLogosStrip />
 
       <section className="px-1 py-12 sm:px-2">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
@@ -113,30 +110,25 @@ export function ForClinicsPage() {
         </div>
       </section>
 
-      <section className="px-1 py-12 sm:px-2">
-        <div className="overflow-hidden rounded-[1.5rem] bg-mira-green p-8 text-white sm:p-10 lg:p-12">
-          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
-            Built for clinical reality
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75">
-            A shared review workflow so dietary history is continuous, not rebuilt from memory at
-            every visit.
-          </p>
-          <div className="mt-10 grid gap-3 sm:grid-cols-3">
-            {clinicOutcomes.map((item) => (
-              <div key={item.label} className="rounded-[1.25rem] bg-black/25 p-6">
-                <p className="text-2xl font-semibold tracking-tight sm:text-3xl">{item.value}</p>
-                <p className="mt-2 font-medium">{item.label}</p>
-                <p className="mt-2 text-sm leading-relaxed text-white/65">{item.detail}</p>
-              </div>
-            ))}
-          </div>
+      <section className="py-12">
+        <h2 className="text-center">Built for clinical reality</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-lg font-bold opacity-85">
+          A shared review workflow so dietary history is continuous, not rebuilt from memory at every visit.
+        </p>
+        <div className="mt-10 grid gap-5 sm:grid-cols-3">
+          {clinicOutcomes.map((item, i) => (
+            <div key={item.label} className="zap-card-pop rounded-[2rem] p-7 text-left" style={{ background: ['#1a3a2a', '#e2622d', '#b5c97a'][i], color: i === 2 ? '#1a3a2a' : '#fff', boxShadow: '0 8px 0 rgba(26,58,42,0.12)' }}>
+              <p className="zap-h text-5xl">{item.value}</p>
+              <p className="mt-2 text-lg font-extrabold">{item.label}</p>
+              <p className="mt-2 text-sm font-semibold leading-relaxed opacity-90">{item.detail}</p>
+            </div>
+          ))}
         </div>
       </section>
 
       <section className="px-1 py-12 sm:px-2">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <div className="overflow-hidden rounded-[1.5rem]">
+          <div className="overflow-hidden rounded-[2rem] border-8 border-white shadow-[0_10px_0_rgba(26,58,42,0.12)]">
             <img
               src={MARKETING_CLINICS_TEAM_IMAGE}
               alt="Clinicians collaborating on patient care"

@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { AppStoreBadgesLight, PRIMARY_APP_URL } from '@/components/marketing/AppStoreBadges';
-import { PartnerLogosStrip } from '@/components/marketing/PartnerLogosStrip';
 import { TestimonialsSection } from '@/components/marketing/TestimonialsSection';
 import { Cloud, Icons, Leaf, Sparkle, Wave } from '@/components/zap/Art';
 import { Apple, Avocado, Carrot, CloudBank, CoachScene, Sunburst, Tomato } from '@/components/zap/Scenes';
@@ -201,7 +200,6 @@ export function HomePage() {
       </section>
 
       <TestimonialsSection />
-      <PartnerLogosStrip className="bg-[#f7fbe6]" />
 
     </div>
   );
