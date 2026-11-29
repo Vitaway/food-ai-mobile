@@ -337,7 +337,9 @@ export function LogBarcodeStep({
 
           <View className="mt-3 rounded-[24px] bg-black/75 px-4 py-4">
             <View className="flex-row items-center gap-3">
-              <Image source={APP_LOGO} className="h-9 w-9" resizeMode="contain" />
+              <View className="rounded-xl bg-white p-1">
+                <Image source={APP_LOGO} className="h-8 w-8" resizeMode="contain" />
+              </View>
               <View className="flex-1">
                 <Text className="font-sans-bold text-base text-white">{t.log.barcodeTitle}</Text>
                 <Text className="text-xs text-white/65">{t.log.barcodeHint}</Text>

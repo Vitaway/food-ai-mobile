@@ -36,7 +36,7 @@
     "android": {
       "package": "com.mirafood.keyypress",
       "adaptiveIcon": {
-        "backgroundColor": "#16304D",
+        "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -69,7 +69,7 @@
       [
         "expo-notifications",
         {
-          "icon": "./assets/images/icon.png",
+          "icon": "./assets/images/android-icon-monochrome.png",
           "color": "#16304D",
           "defaultChannel": "default"
         }
@@ -102,7 +102,7 @@
         {
           "image": "./assets/images/splash-icon.png",
           "resizeMode": "contain",
-          "backgroundColor": "#16304D"
+          "backgroundColor": "#FFFFFF"
         }
       ],
       "expo-web-browser",

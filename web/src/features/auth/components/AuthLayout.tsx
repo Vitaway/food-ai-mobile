@@ -27,8 +27,7 @@ export function AuthLayout({ title, subtitle, children, actions, footer, showSoc
 
       <header className="relative z-10 mx-auto flex w-full max-w-[1120px] items-center justify-between px-5 py-5">
         <Link to="/" className="flex items-center gap-2" aria-label="MiraFood by Vitaway">
-          <img src="/mirafood-logo.png" alt="" className="h-10 w-10 rounded-xl object-contain" aria-hidden />
-          <span className="zap-h text-[2.1rem] leading-none" style={{ color: '#1a3a2a' }}>MiraFood</span>
+          <img src="/mirafood-wordmark.png" alt="" className="h-10 w-auto object-contain" aria-hidden />
         </Link>
         <Link to="/" className="rounded-full bg-white/90 px-4 py-2 text-sm font-extrabold text-[#1a3a2a] shadow-[0_4px_0_rgba(26,58,42,0.12)] hover:-translate-y-0.5">Back to site</Link>
       </header>

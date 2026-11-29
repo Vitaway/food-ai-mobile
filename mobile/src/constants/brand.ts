@@ -8,3 +8,4 @@ export const BRAND_BLACK = '#000000';
 export const BRAND_MINT = semanticColors.mint;
 
 export const APP_LOGO = require('../../assets/images/logo.png');
+export const APP_WORDMARK = require('../../assets/images/wordmark.png');

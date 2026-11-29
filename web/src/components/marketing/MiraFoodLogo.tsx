@@ -19,20 +19,13 @@ export function MiraFoodLogo({
       to={to}
       className={cn('flex items-center gap-2.5', compact && 'justify-center', className)}
       aria-label="MiraFood by Vitaway">
-      <img
-        src="/mirafood-logo.png"
-        alt=""
-        className="h-9 w-9 shrink-0 rounded-xl object-contain"
-        aria-hidden
-      />
-      {compact ? null : (
-        <span
-          className={cn(
-            'text-lg font-semibold tracking-tight',
-            variant === 'dark' ? 'text-mira-green' : 'text-white',
-          )}>
-          MiraFood
-        </span>
+      {variant === 'dark' && !compact ? (
+        <img src="/mirafood-wordmark.png" alt="" className="h-9 w-auto shrink-0 object-contain" aria-hidden />
+      ) : (
+        <>
+          <img src="/mirafood-logo.png" alt="" className="h-9 w-9 shrink-0 rounded-xl object-contain" aria-hidden />
+          {compact ? null : <span className="text-lg font-semibold tracking-tight text-white">MiraFood</span>}
+        </>
       )}
     </Link>
   );

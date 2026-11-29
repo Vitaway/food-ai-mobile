@@ -71,7 +71,9 @@ export function FullScreenLoader({ visible, message = 'Just a moment…' }: Full
               ]}
             />
             <Animated.View style={logoStyle}>
-              <AppLogo size={88} />
+              <View className="h-28 w-28 items-center justify-center rounded-full bg-white">
+                <AppLogo size={80} />
+              </View>
             </Animated.View>
           </View>
 

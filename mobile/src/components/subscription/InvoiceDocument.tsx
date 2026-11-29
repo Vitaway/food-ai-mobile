@@ -88,7 +88,9 @@ export function InvoiceDocument({
         elevation: 3,
       }}>
       <View className="flex-row items-center gap-3 px-5 py-5" style={{ backgroundColor: navy[800] }}>
-        <Image source={APP_LOGO} className="h-12 w-12" resizeMode="contain" />
+        <View className="rounded-xl bg-white p-1">
+          <Image source={APP_LOGO} className="h-11 w-11" resizeMode="contain" />
+        </View>
         <View className="min-w-0 flex-1">
           <Text className="font-sans-bold text-xl text-white">MiraFood</Text>
           <Text className="mt-0.5 text-sm text-white/75">Payment receipt</Text>
